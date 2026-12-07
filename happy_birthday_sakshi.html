@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Sakshi! 🎉</title>
+
+    <!-- Google Fonts: Poppins, Baloo 2, and Noto Sans Devanagari for crisp Hindi & playful English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config for Custom Fonts & Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'Noto Sans Devanagari', 'sans-serif'],
+                        display: ['Baloo 2', 'Noto Sans Devanagari', 'cursive'],
+                    },
+                    colors: {
+                        partyPink: '#FF6B9E',
+                        partyPeach: '#FF9A76',
+                        partyLavender: '#A78BFA',
+                        partyGold: '#FBBF24',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Animations & Interactive 3D / Cake / Balloon Styles -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff1f5 0%, #fff7ed 35%, #f5f3ff 70%, #fefce8 100%);
+            overflow-x: hidden;
+        }
+
+        /* Floating Balloons Background Animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.75;
+            }
+            90% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(12deg);
+                opacity: 0;
+            }
+        }
+
+        .balloon {
+            position: fixed;
+            bottom: -150px;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+        }
+
+        /* Subtle Twinkling Sparkles */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.25); }
+        }
+
+        .sparkle {
+            animation: twinkle 2.8s ease-in-out infinite;
+        }
+
+        /* Candle Flame Flicker */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 0.95; }
+            50% { transform: scale(0.95, 1.06) rotate(-1deg); opacity: 1; }
+            75% { transform: scale(1.05, 0.96) rotate(3deg); opacity: 0.9; }
+        }
+
+        .candle-flame {
+            transform-origin: center bottom;
+            animation: flicker 0.55s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.9));
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .candle-flame.blown-out {
+            opacity: 0;
+            transform: scale(0);
+            animation: none;
+        }
+
+        /* Smoke Rising Animation when Candles are Blown Out */
+        @keyframes smokeRise {
+            0% { opacity: 0.85; transform: translateY(0) scale(0.7); }
+            100% { opacity: 0; transform: translateY(-38px) scale(2); }
+        }
+
+        .smoke-puff {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke-puff.active {
+            animation: smokeRise 1.2s ease-out forwards;
+        }
+
+        /* 3D Flip Card Mechanics */
+        .flip-card {
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Mystery Gift Box Shake on Hover */
+        @keyframes giftShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-6deg) scale(1.04); }
+            40% { transform: rotate(6deg) scale(1.04); }
+            60% { transform: rotate(-4deg) scale(1.04); }
+            80% { transform: rotate(4deg) scale(1.04); }
+        }
+
+        .gift-box-wrapper:hover .gift-closed {
+            animation: giftShake 0.65s ease-in-out infinite;
+        }
+
+        /* Confetti Canvas Overlay */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Progress Bar Shimmer */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .bar-shimmer {
+            background-size: 200% 100%;
+            animation: shimmer 2.5s linear infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Full-Screen Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Background Balloons Container (Populated by JS) -->
+    <div id="balloons-container" aria-hidden="true"></div>
+
+    <!-- Custom Toast Notification (No alert() used!) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 max-w-sm transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-white/95 backdrop-blur-md border-2 border-pink-300 shadow-2xl rounded-2xl px-5 py-3.5 flex items-center gap-3">
+            <span id="toast-icon" class="text-2xl">🎉</span>
+            <p id="toast-message" class="text-sm font-semibold text-slate-700 leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- Main Page Wrapper -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+        <!-- =========================================================
+             1. HERO SECTION
+        ========================================================== -->
+        <section class="relative text-center bg-white/75 backdrop-blur-xl border border-white/80 shadow-xl rounded-3xl p-8 sm:p-14 overflow-hidden">
+            <!-- Decorative Corner Sparkles -->
+            <span class="sparkle absolute top-6 left-6 text-2xl sm:text-3xl select-none">✨</span>
+            <span class="sparkle absolute top-8 right-8 text-2xl sm:text-3xl select-none" style="animation-delay: 0.7s;">🌟</span>
+            <span class="sparkle absolute bottom-6 left-10 text-xl sm:text-2xl select-none" style="animation-delay: 1.4s;">💖</span>
+            <span class="sparkle absolute bottom-8 right-10 text-xl sm:text-2xl select-none" style="animation-delay: 2s;">🎈</span>
+
+            <!-- Top Pill Tag -->
+            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-100 via-amber-100 to-purple-100 border border-pink-200 text-pink-700 font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm mb-6">
+                <span>👑</span>
+                <span>Official Birthday Celebration</span>
+                <span>👑</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-orange-400 to-purple-600 drop-shadow-sm leading-tight">
+                Happy Birthday, Sakshi! 🎂
+            </h1>
+
+            <!-- Playful Hinglish Subtitle Badge -->
+            <div class="mt-6 inline-block bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 p-[2px] rounded-2xl shadow-md">
+                <div class="bg-white/95 rounded-2xl px-5 sm:px-8 py-3">
+                    <p class="font-display text-lg sm:text-2xl font-bold text-slate-800">
+                        तेरी height है छोटी... पर vibe है सबसे बड़ी! ✨
+                    </p>
+                </div>
+            </div>
+
+            <p class="mt-5 max-w-xl mx-auto text-slate-600 text-sm sm:text-base leading-relaxed">
+                Warning: This website celebrates a certified <strong>Pocket Dynamite</strong>. Short in inches, gigantic in drama, cuteness, and friendship. Let's party! 🥳
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <button id="hero-confetti-btn" class="group relative inline-flex items-center gap-2.5 bg-gradient-to-r from-pink-500 via-rose-500 to-orange-400 hover:from-pink-600 hover:to-orange-500 text-white font-bold text-base sm:text-lg px-7 py-3.5 rounded-2xl shadow-lg hover:shadow-pink-300/60 transform hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer">
+                    <span>Launch Confetti! 🎊</span>
+                </button>
+                <a href="#cake-section" class="inline-flex items-center gap-2 bg-white hover:bg-purple-50 text-purple-700 border-2 border-purple-200 font-bold text-base sm:text-lg px-6 py-3.5 rounded-2xl shadow-sm hover:shadow transition-all">
+                    <span>Cut the Cake 🍰</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. INTERACTIVE BIRTHDAY CAKE SECTION
+        ========================================================== -->
+        <section id="cake-section" class="bg-white/80 backdrop-blur-xl border border-white/90 shadow-xl rounded-3xl p-6 sm:p-12 text-center">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-orange-500 bg-orange-100 px-3.5 py-1 rounded-full mb-3">
+                Make A Wish
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-800">
+                Blow Out Your Candles, Sakshi! 🕯️
+            </h2>
+            <p class="text-slate-500 text-sm sm:text-base mt-2 max-w-md mx-auto">
+                Click directly on the glowing candles (or press the button below) to make a wish and unlock your secret birthday message!
+            </p>
+
+            <!-- Interactive SVG Cake -->
+            <div class="mt-8 flex justify-center">
+                <div class="relative w-full max-w-xs sm:max-w-sm select-none">
+                    <svg viewBox="0 0 320 280" class="w-full h-auto drop-shadow-xl" role="img" aria-label="Interactive Birthday Cake with 3 Candles">
+                        <!-- Cake Plate -->
+                        <ellipse cx="160" cy="248" rx="135" ry="20" fill="#e2e8f0" />
+                        <ellipse cx="160" cy="244" rx="125" ry="15" fill="#f8fafc" />
+
+                        <!-- Bottom Cake Layer -->
+                        <rect x="55" y="168" width="210" height="72" rx="18" fill="#FDA4AF" />
+                        <!-- Bottom Frosting Drip -->
+                        <path d="M55 182 Q75 202 95 182 T135 182 T175 182 T215 182 T265 182 L265 168 Q265 158 250 158 L70 158 Q55 158 55 168 Z" fill="#FFF1F2" />
+                        <!-- Polka Dots on Bottom Layer -->
+                        <circle cx="88" cy="212" r="5" fill="#FDE047" />
+                        <circle cx="132" cy="222" r="5" fill="#A78BFA" />
+                        <circle cx="184" cy="214" r="5" fill="#38BDF8" />
+                        <circle cx="228" cy="220" r="5" fill="#FDE047" />
+
+                        <!-- Top Cake Layer -->
+                        <rect x="85" y="106" width="150" height="62" rx="16" fill="#C4B5FD" />
+                        <!-- Top Frosting Drip -->
+                        <path d="M85 118 Q105 138 125 118 T165 118 T205 118 T235 118 L235 106 Q235 98 220 98 L100 98 Q85 98 85 106 Z" fill="#FFFBEB" />
+                        <!-- Sprinkles on Top Layer -->
+                        <rect x="112" y="142" width="12" height="4" rx="2" fill="#FB7185" transform="rotate(-15 112 142)" />
+                        <rect x="155" y="148" width="12" height="4" rx="2" fill="#FBBF24" transform="rotate(20 155 148)" />
+                        <rect x="196" y="140" width="12" height="4" rx="2" fill="#34D399" transform="rotate(-10 196 140)" />
+
+                        <!-- Candle 1 (Left) -->
+                        <g class="candle-group cursor-pointer" data-candle="0">
+                            <rect x="115" y="54" width="14" height="46" rx="4" fill="#FB7185" />
+                            <line x1="115" y1="68" x2="129" y2="62" stroke="#FFF" stroke-width="3" />
+                            <line x1="115" y1="84" x2="129" y2="78" stroke="#FFF" stroke-width="3" />
+                            <rect x="121" y="47" width="2" height="8" fill="#475569" />
+                            <!-- Flame -->
+                            <path class="candle-flame" d="M122 20 C130 32 132 42 122 48 C112 42 114 32 122 20 Z" fill="#FBBF24" />
+                            <path class="candle-flame" d="M122 30 C126 36 127 42 122 46 C117 42 118 36 122 30 Z" fill="#FEF08A" />
+                            <!-- Smoke -->
+                            <circle class="smoke-puff" cx="122" cy="40" r="6" fill="#CBD5E1" />
+                        </g>
+
+                        <!-- Candle 2 (Center) -->
+                        <g class="candle-group cursor-pointer" data-candle="1">
+                            <rect x="153" y="46" width="14" height="54" rx="4" fill="#38BDF8" />
+                            <line x1="153" y1="62" x2="167" y2="56" stroke="#FFF" stroke-width="3" />
+                            <line x1="153" y1="78" x2="167" y2="72" stroke="#FFF" stroke-width="3" />
+                            <rect x="159" y="39" width="2" height="8" fill="#475569" />
+                            <!-- Flame -->
+                            <path class="candle-flame" d="M160 12 C168 24 170 34 160 40 C150 34 152 24 160 12 Z" fill="#FBBF24" />
+                            <path class="candle-flame" d="M160 22 C164 28 165 34 160 38 C155 34 156 28 160 22 Z" fill="#FEF08A" />
+                            <!-- Smoke -->
+                            <circle class="smoke-puff" cx="160" cy="32" r="6" fill="#CBD5E1" />
+                        </g>
+
+                        <!-- Candle 3 (Right) -->
+                        <g class="candle-group cursor-pointer" data-candle="2">
+                            <rect x="191" y="54" width="14" height="46" rx="4" fill="#34D399" />
+                            <line x1="191" y1="68" x2="205" y2="62" stroke="#FFF" stroke-width="3" />
+                            <line x1="191" y1="84" x2="205" y2="78" stroke="#FFF" stroke-width="3" />
+                            <rect x="197" y="47" width="2" height="8" fill="#475569" />
+                            <!-- Flame -->
+                            <path class="candle-flame" d="M198 20 C206 32 208 42 198 48 C188 42 190 32 198 20 Z" fill="#FBBF24" />
+                            <path class="candle-flame" d="M198 30 C202 36 203 42 198 46 C193 42 194 36 198 30 Z" fill="#FEF08A" />
+                            <!-- Smoke -->
+                            <circle class="smoke-puff" cx="198" cy="40" r="6" fill="#CBD5E1" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Cake Controls -->
+            <div class="mt-4 flex flex-wrap justify-center gap-3">
+                <button id="blow-candles-btn" class="bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-500 hover:to-indigo-600 text-white font-bold px-6 py-3 rounded-2xl shadow-md hover:shadow-lg active:scale-95 transition-all cursor-pointer">
+                    Blow Out Candles 💨
+                </button>
+                <button id="relight-candles-btn" class="hidden bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold px-6 py-3 rounded-2xl border border-amber-300 active:scale-95 transition-all cursor-pointer">
+                    Relight Candles 🔥
+                </button>
+            </div>
+
+            <!-- Hidden Secret Wish (Revealed when all candles are out) -->
+            <div id="secret-wish-box" class="hidden mt-6 max-w-xl mx-auto bg-gradient-to-r from-pink-50 via-amber-50 to-purple-50 border-2 border-pink-200 rounded-2xl p-5 shadow-inner transition-all">
+                <p class="font-display text-xl sm:text-2xl font-bold text-pink-600">
+                    🎉 Wish Granted, Chotu Don! 🎉
+                </p>
+                <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
+                    May your year be as tall as your dreams (so, way taller than you 😉), filled with endless laughter, good food, and zero top-shelf struggles! Stay awesome forever, Sakshi! 💖
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. THE "HEIGHT VS. PERSONALITY" METER
+        ========================================================== -->
+        <section class="bg-white/80 backdrop-blur-xl border border-white/90 shadow-xl rounded-3xl p-6 sm:p-12">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-purple-600 bg-purple-100 px-3.5 py-1 rounded-full mb-2">
+                        Scientific Fact Check
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-800">
+                        Height vs. Personality Meter 📊
+                    </h2>
+                </div>
+
+                <!-- Zoom In Toggle Button -->
+                <button id="zoom-sakshi-btn" class="self-start sm:self-auto inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-sm px-5 py-3 rounded-2xl shadow-md active:scale-95 transition-all cursor-pointer">
+                    <span>Zoom In to Find Sakshi 🔍</span>
+                </button>
+            </div>
+
+            <!-- Playful Zoomable Badge -->
+            <div class="mb-8 flex justify-center">
+                <div id="sakshi-zoom-badge" class="inline-flex items-center gap-2 bg-pink-50 border-2 border-dashed border-pink-300 text-pink-700 font-bold text-xs sm:text-sm px-4 py-2 rounded-full transition-transform duration-500 ease-out">
+                    <span>🧚‍♀️</span>
+                    <span id="zoom-badge-text">Sakshi (Actual Size: Fun-Sized Edition)</span>
+                </div>
+            </div>
+
+            <!-- Progress Bars Container -->
+            <div class="space-y-7">
+                <!-- Bar 1: Height -->
+                <div>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                        <span class="font-bold text-slate-700 flex items-center gap-2">
+                            <span>📏 Height</span>
+                            <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full font-semibold">🔍 Magnifying Glass Needed</span>
+                        </span>
+                        <span class="text-sm font-bold text-pink-600">Fun-Sized / Pocket Dynamite (4'something? 👀)</span>
+                    </div>
+                    <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden p-1 shadow-inner">
+                        <div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-pink-400 transition-all duration-1000" style="width: 18%;"></div>
+                    </div>
+                </div>
+
+                <!-- Bar 2: Drama & Attitude -->
+                <div>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                        <span class="font-bold text-slate-700">💅 Drama & Attitude</span>
+                        <span class="text-sm font-bold text-orange-600">1000% (Off the charts! 🚀)</span>
+                    </div>
+                    <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden p-1 shadow-inner">
+                        <div class="h-full rounded-full bg-gradient-to-r from-orange-400 via-rose-500 to-pink-500 bar-shimmer transition-all duration-1000" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <!-- Bar 3: Cuteness & Heart -->
+                <div>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                        <span class="font-bold text-slate-700">💖 Cuteness & Heart</span>
+                        <span class="text-sm font-bold text-purple-600">Infinite 💖</span>
+                    </div>
+                    <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden p-1 shadow-inner">
+                        <div class="h-full rounded-full bg-gradient-to-r from-purple-400 via-pink-500 to-amber-400 bar-shimmer transition-all duration-1000" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. "POCKET-SIZED LEGEND" FLIP CARDS
+        ========================================================== -->
+        <section>
+            <div class="text-center mb-10">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-pink-600 bg-pink-100 px-3.5 py-1 rounded-full mb-2">
+                    Tap or Click to Flip
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-800">
+                    Pocket-Sized Legend Cards 🃏
+                </h2>
+                <p class="text-slate-500 text-sm sm:text-base mt-2">
+                    Lighthearted roasts with 100% pure love inside.
+                </p>
+            </div>
+
+            <!-- 4 Responsive Flip Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-pink-400 to-rose-500 text-white rounded-3xl p-6 shadow-lg flex flex-col items-center justify-center text-center border-2 border-white/50">
+                            <span class="text-5xl mb-4">🪜</span>
+                            <h3 class="font-display text-2xl font-bold">Top Shelf Struggle</h3>
+                            <span class="mt-3 text-xs bg-white/20 px-3 py-1 rounded-full">Tap to reveal 👀</span>
+                        </div>
+                        <div class="flip-card-back bg-white rounded-3xl p-6 shadow-xl border-2 border-pink-200 flex flex-col items-center justify-center text-center">
+                            <p class="font-display text-lg font-bold text-pink-600 mb-2">Oonchi hai building... 🎶</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Kitchen ka top shelf ho ya crowd mein concert dekhna, Sakshi ke paas hamesha ek tall dost backup pe rehta hai!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-amber-400 to-orange-500 text-white rounded-3xl p-6 shadow-lg flex flex-col items-center justify-center text-center border-2 border-white/50">
+                            <span class="text-5xl mb-4">💎</span>
+                            <h3 class="font-display text-2xl font-bold">Compact Edition</h3>
+                            <span class="mt-3 text-xs bg-white/20 px-3 py-1 rounded-full">Tap to reveal 👀</span>
+                        </div>
+                        <div class="flip-card-back bg-white rounded-3xl p-6 shadow-xl border-2 border-amber-200 flex flex-col items-center justify-center text-center">
+                            <p class="font-display text-lg font-bold text-orange-500 mb-2">Chota Packet, Bada Dhamaka! 💥</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Diamonds aur perfumes hamesha chote box mein aate hain. You're literally the limited-edition travel-friendly superstar!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-purple-500 to-indigo-500 text-white rounded-3xl p-6 shadow-lg flex flex-col items-center justify-center text-center border-2 border-white/50">
+                            <span class="text-5xl mb-4">⚡</span>
+                            <h3 class="font-display text-2xl font-bold">Big Energy</h3>
+                            <span class="mt-3 text-xs bg-white/20 px-3 py-1 rounded-full">Tap to reveal 👀</span>
+                        </div>
+                        <div class="flip-card-back bg-white rounded-3xl p-6 shadow-xl border-2 border-purple-200 flex flex-col items-center justify-center text-center">
+                            <p class="font-display text-lg font-bold text-purple-600 mb-2">Vibe Sabse Badi! ✨</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Height kam sahi, par jab Sakshi room mein aati hai, poora mahaul lit ho jaata hai. Pure main-character energy!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-emerald-400 to-teal-500 text-white rounded-3xl p-6 shadow-lg flex flex-col items-center justify-center text-center border-2 border-white/50">
+                            <span class="text-5xl mb-4">🐣</span>
+                            <h3 class="font-display text-2xl font-bold">Forever Young</h3>
+                            <span class="mt-3 text-xs bg-white/20 px-3 py-1 rounded-full">Tap to reveal 👀</span>
+                        </div>
+                        <div class="flip-card-back bg-white rounded-3xl p-6 shadow-xl border-2 border-emerald-200 flex flex-col items-center justify-center text-center">
+                            <p class="font-display text-lg font-bold text-teal-600 mb-2">Ageing? Never Heard Of It! 💅</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Best perk of being fun-sized: you'll always look cute, youthful, and get away with being the most pampered person in the group!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. MYSTERY GIFT BOX SECTION
+        ========================================================== -->
+        <section class="bg-gradient-to-br from-pink-100/80 via-amber-50/80 to-purple-100/80 backdrop-blur-xl border border-white shadow-xl rounded-3xl p-8 sm:p-12 text-center">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-rose-600 bg-white px-3.5 py-1 rounded-full shadow-sm mb-3">
+                Special Surprise
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-800">
+                Your Mystery Birthday Gift 🎁
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-2">
+                Hover to shake it, click to unwrap your official birthday perk!
+            </p>
+
+            <!-- Gift Box Interactive Area -->
+            <div class="mt-8 flex flex-col items-center justify-center">
+                <!-- Closed Gift Box -->
+                <div id="gift-closed-container" class="gift-box-wrapper cursor-pointer p-4" role="button" tabindex="0" aria-label="Open Mystery Gift Box">
+                    <div class="gift-closed text-8xl sm:text-9xl select-none drop-shadow-xl transition-transform">
+                        🎁
+                    </div>
+                    <p class="mt-3 text-sm font-bold text-pink-600 animate-bounce">
+                        Click me to open! 👇
+                    </p>
+                </div>
+
+                <!-- Opened Birthday Coupon (Hidden Initially) -->
+                <div id="gift-coupon" class="hidden w-full max-w-lg bg-white border-4 border-dashed border-pink-400 rounded-3xl p-6 sm:p-8 shadow-2xl transform transition-all duration-500">
+                    <div class="flex items-center justify-center gap-2 text-amber-500 text-2xl mb-2">
+                        <span>🎟️</span>
+                        <span class="font-display font-extrabold uppercase tracking-wider text-pink-600 text-lg">Official VIP Birthday Coupon</span>
+                        <span>🎟️</span>
+                    </div>
+                    <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-800 mt-2">
+                        Valid for: 1 Free Treat + Unlimited Top-Shelf Reach Assistance!
+                    </h3>
+                    <p class="mt-3 text-slate-500 text-xs sm:text-sm">
+                        Issued exclusively to <strong>Sakshi</strong> • No Expiration Date • Redeemable anytime with zero height jokes (okay, maybe just one 😉).
+                    </p>
+                    <div class="mt-6 flex flex-wrap justify-center gap-3">
+                        <button id="claim-coupon-btn" class="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-md active:scale-95 transition-all cursor-pointer">
+                            Claim Coupon! 🎉
+                        </button>
+                        <button id="rewrap-gift-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold px-5 py-2.5 rounded-xl transition-all cursor-pointer">
+                            Rewrap Gift 🎁
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. INTERACTIVE WISH WALL
+        ========================================================== -->
+        <section class="bg-white/80 backdrop-blur-xl border border-white/90 shadow-xl rounded-3xl p-6 sm:p-12">
+            <div class="text-center mb-8">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-100 px-3.5 py-1 rounded-full mb-2">
+                    Friends & Family
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-800">
+                    Sakshi's Birthday Wish Wall 💌
+                </h2>
+                <p class="text-slate-500 text-sm sm:text-base mt-2">
+                    Drop a sweet note (or a friendly height roast) to pin it on the wall!
+                </p>
+            </div>
+
+            <!-- Add Wish Form -->
+            <form id="wish-form" class="max-w-2xl mx-auto bg-gradient-to-r from-pink-50/80 to-purple-50/80 border border-pink-100 rounded-2xl p-5 mb-10 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" id="wish-name" placeholder="Your Name (e.g., Rahul)" required maxlength="30"
+                        class="sm:col-span-1 w-full bg-white border border-pink-200 focus:border-pink-400 focus:ring-2 focus:ring-pink-200 outline-none rounded-xl px-4 py-3 text-sm font-medium text-slate-700" />
+                    <input type="text" id="wish-text" placeholder="Write your birthday wish for Sakshi..." required maxlength="180"
+                        class="sm:col-span-2 w-full bg-white border border-pink-200 focus:border-pink-400 focus:ring-2 focus:ring-pink-200 outline-none rounded-xl px-4 py-3 text-sm font-medium text-slate-700" />
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit" class="bg-gradient-to-r from-pink-500 to-orange-400 hover:from-pink-600 hover:to-orange-500 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md active:scale-95 transition-all cursor-pointer">
+                        Pin Wish to Wall 📌
+                    </button>
+                </div>
+            </form>
+
+            <!-- Wishes Grid -->
+            <div id="wishes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated dynamically by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center pb-8 text-slate-500 text-sm">
+            <p class="font-display text-base font-bold text-pink-500">
+                Made with 💖, sparkles ✨, and a tiny step-stool for Sakshi!
+            </p>
+            <p class="mt-1 text-xs text-slate-400">
+                Happy Birthday, Sakshi! Keep shining bright. 🌟
+            </p>
+        </footer>
+    </main>
+
+    <!-- =========================================================
+         JAVASCRIPT: CONFETTI, CAKE, ZOOM, GIFT BOX, WISH WALL
+    ========================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* -------------------------------------------------------
+               1. TOAST NOTIFICATION HELPER (No alert() ever used)
+            -------------------------------------------------------- */
+            const toastBox = document.getElementById('toast-box');
+            const toastIcon = document.getElementById('toast-icon');
+            const toastMessage = document.getElementById('toast-message');
+            let toastTimer = null;
+
+            function showToast(message, icon = '🎉') {
+                toastIcon.textContent = icon;
+                toastMessage.textContent = message;
+                toastBox.classList.remove('translate-y-24', 'opacity-0');
+                toastBox.classList.add('translate-y-0', 'opacity-100');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastBox.classList.add('translate-y-24', 'opacity-0');
+                    toastBox.classList.remove('translate-y-0', 'opacity-100');
+                }, 3600);
+            }
+
+            /* -------------------------------------------------------
+               2. FLOATING BACKGROUND BALLOONS
+            -------------------------------------------------------- */
+            const balloonsContainer = document.getElementById('balloons-container');
+            const balloonColors = ['#FF6B9E', '#FF9A76', '#A78BFA', '#FBBF24', '#38BDF8', '#34D399'];
+
+            function createBalloons() {
+                const count = 10;
+                for (let i = 0; i < count; i++) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'balloon';
+                    const size = 36 + Math.random() * 28;
+                    const leftPos = Math.random() * 94;
+                    const duration = 14 + Math.random() * 14;
+                    const delay = Math.random() * 12;
+                    const color = balloonColors[i % balloonColors.length];
+
+                    wrapper.style.left = `${leftPos}%`;
+                    wrapper.style.animationDuration = `${duration}s`;
+                    wrapper.style.animationDelay = `-${delay}s`;
+
+                    wrapper.innerHTML = `
+                        <svg width="${size}" height="${size * 1.4}" viewBox="0 0 60 84" fill="none">
+                            <ellipse cx="30" cy="28" rx="24" ry="28" fill="${color}" fill-opacity="0.55"/>
+                            <ellipse cx="22" cy="18" rx="5" ry="9" fill="#FFFFFF" fill-opacity="0.45" transform="rotate(-20 22 18)"/>
+                            <path d="M30 56 Q26 68 32 82" stroke="${color}" stroke-opacity="0.6" stroke-width="2" fill="none"/>
+                        </svg>
+                    `;
+                    balloonsContainer.appendChild(wrapper);
+                }
+            }
+            createBalloons();
+
+            /* -------------------------------------------------------
+               3. CANVAS CONFETTI ENGINE
+            -------------------------------------------------------- */
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            let confettiParticles = [];
+            let confettiAnimationId = null;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const confettiColors = ['#FF6B9E', '#FF9A76', '#FBBF24', '#A78BFA', '#38BDF8', '#34D399', '#FB7185'];
+
+            function launchConfetti(count = 130) {
+                for (let i = 0; i < count; i++) {
+                    confettiParticles.push({
+                        x: Math.random() * canvas.width,
+                        y: -20 - Math.random() * 120,
+                        w: 7 + Math.random() * 7,
+                        h: 5 + Math.random() * 5,
+                        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                        vx: (Math.random() - 0.5) * 6,
+                        vy: 2.5 + Math.random() * 4.5,
+                        rotation: Math.random() * 360,
+                        vRot: (Math.random() - 0.5) * 10,
+                        opacity: 1
+                    });
+                }
+
+                if (!confettiAnimationId) {
+                    animateConfetti();
+                }
+            }
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                confettiParticles.forEach((p) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.06; // subtle gravity
+                    p.rotation += p.vRot;
+
+                    if (p.y > canvas.height * 0.85) {
+                        p.opacity -= 0.025;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.opacity);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+
+                confettiParticles = confettiParticles.filter((p) => p.y < canvas.height + 30 && p.opacity > 0);
+
+                if (confettiParticles.length > 0) {
+                    confettiAnimationId = requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    confettiAnimationId = null;
+                }
+            }
+
+            // Hero Confetti Button
+            document.getElementById('hero-confetti-btn').addEventListener('click', () => {
+                launchConfetti(160);
+                showToast('Happy Birthday, Sakshi! Party mode ON! 🥳', '🎊');
+            });
+
+            // Small welcome burst on load
+            setTimeout(() => launchConfetti(70), 500);
+
+            /* -------------------------------------------------------
+               4. INTERACTIVE BIRTHDAY CAKE
+            -------------------------------------------------------- */
+            const candleGroups = document.querySelectorAll('.candle-group');
+            const blowBtn = document.getElementById('blow-candles-btn');
+            const relightBtn = document.getElementById('relight-candles-btn');
+            const secretWishBox = document.getElementById('secret-wish-box');
+            const blownState = [false, false, false];
+
+            function blowOutCandle(index) {
+                if (blownState[index]) return;
+                blownState[index] = true;
+
+                const group = candleGroups[index];
+                const flames = group.querySelectorAll('.candle-flame');
+                const smoke = group.querySelector('.smoke-puff');
+
+                flames.forEach((f) => f.classList.add('blown-out'));
+                if (smoke) {
+                    smoke.classList.remove('active');
+                    void smoke.offsetWidth; // trigger reflow
+                    smoke.classList.add('active');
+                }
+
+                // Check if all 3 candles are blown out
+                if (blownState.every(Boolean)) {
+                    secretWishBox.classList.remove('hidden');
+                    blowBtn.classList.add('hidden');
+                    relightBtn.classList.remove('hidden');
+                    launchConfetti(150);
+                    showToast('All candles blown out! Make a huge wish, Sakshi! 🎂', '✨');
+                }
+            }
+
+            candleGroups.forEach((group, idx) => {
+                group.addEventListener('click', () => blowOutCandle(idx));
+            });
+
+            blowBtn.addEventListener('click', () => {
+                candleGroups.forEach((_, idx) => {
+                    setTimeout(() => blowOutCandle(idx), idx * 140);
+                });
+            });
+
+            relightBtn.addEventListener('click', () => {
+                candleGroups.forEach((group, idx) => {
+                    blownState[idx] = false;
+                    group.querySelectorAll('.candle-flame').forEach((f) => f.classList.remove('blown-out'));
+                    const smoke = group.querySelector('.smoke-puff');
+                    if (smoke) smoke.classList.remove('active');
+                });
+                secretWishBox.classList.add('hidden');
+                relightBtn.classList.add('hidden');
+                blowBtn.classList.remove('hidden');
+                showToast('Candles relit! Ready for wish #2! 🔥', '🕯️');
+            });
+
+            /* -------------------------------------------------------
+               5. "ZOOM IN TO FIND SAKSHI" TOGGLE
+            -------------------------------------------------------- */
+            const zoomBtn = document.getElementById('zoom-sakshi-btn');
+            const zoomBadge = document.getElementById('sakshi-zoom-badge');
+            const zoomBadgeText = document.getElementById('zoom-badge-text');
+            let isZoomed = false;
+
+            const zoomJokes = [
+                'Zoomed 500%: Found her! Still radiating 1000% main-character energy! 🔍✨',
+                'Alert: Even at 10x zoom, her attitude barely fits on the screen! 😂💖',
+                'Microscope Mode ON: Confirmed 100% Pocket Dynamite! 💥'
+            ];
+            let jokeIndex = 0;
+
+            zoomBtn.addEventListener('click', () => {
+                isZoomed = !isZoomed;
+                if (isZoomed) {
+                    zoomBadge.style.transform = 'scale(1.35)';
+                    zoomBadge.classList.add('bg-amber-100', 'border-amber-400', 'text-amber-800', 'shadow-lg');
+                    zoomBadgeText.textContent = 'FOUND HER! (500% Zoom) 👑';
+                    zoomBtn.innerHTML = '<span>Reset Zoom 🔎</span>';
+                    showToast(zoomJokes[jokeIndex % zoomJokes.length], '🔍');
+                    jokeIndex++;
+                } else {
+                    zoomBadge.style.transform = 'scale(1)';
+                    zoomBadge.classList.remove('bg-amber-100', 'border-amber-400', 'text-amber-800', 'shadow-lg');
+                    zoomBadgeText.textContent = 'Sakshi (Actual Size: Fun-Sized Edition)';
+                    zoomBtn.innerHTML = '<span>Zoom In to Find Sakshi 🔍</span>';
+                }
+            });
+
+            /* -------------------------------------------------------
+               6. MYSTERY GIFT BOX
+            -------------------------------------------------------- */
+            const giftClosedContainer = document.getElementById('gift-closed-container');
+            const giftCoupon = document.getElementById('gift-coupon');
+            const claimCouponBtn = document.getElementById('claim-coupon-btn');
+            const rewrapGiftBtn = document.getElementById('rewrap-gift-btn');
+
+            function openGift() {
+                giftClosedContainer.classList.add('hidden');
+                giftCoupon.classList.remove('hidden');
+                launchConfetti(140);
+                showToast('Surprise unwrapped! Enjoy your VIP Birthday Coupon! 🎟️', '🎁');
+            }
+
+            giftClosedContainer.addEventListener('click', openGift);
+            giftClosedContainer.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openGift();
+                }
+            });
+
+            claimCouponBtn.addEventListener('click', () => {
+                launchConfetti(100);
+                showToast('Coupon claimed! Screenshot it and send it for your free treat! 🍕🍦', '✅');
+            });
+
+            rewrapGiftBtn.addEventListener('click', () => {
+                giftCoupon.classList.add('hidden');
+                giftClosedContainer.classList.remove('hidden');
+            });
+
+            /* -------------------------------------------------------
+               7. INTERACTIVE WISH WALL (In-Memory State)
+            -------------------------------------------------------- */
+            const wishForm = document.getElementById('wish-form');
+            const wishNameInput = document.getElementById('wish-name');
+            const wishTextInput = document.getElementById('wish-text');
+            const wishesGrid = document.getElementById('wishes-grid');
+
+            const cardThemes = [
+                'bg-pink-50 border-pink-200 text-pink-900',
+                'bg-amber-50 border-amber-200 text-amber-900',
+                'bg-purple-50 border-purple-200 text-purple-900',
+                'bg-sky-50 border-sky-200 text-sky-900',
+                'bg-emerald-50 border-emerald-200 text-emerald-900'
+            ];
+
+            // Pre-populated sample wishes
+            const wishes = [
+                {
+                    name: 'Ananya',
+                    text: 'Happy Birthday Sakshi! तेरी height छोटी सही, पर तू सबसे बड़ी drama queen aur best friend hai! Love you! 💖',
+                    emoji: '🎀'
+                },
+                {
+                    name: 'Rohan',
+                    text: 'Wishing the happiest birthday to our favorite Pocket Dynamite! Party kab de rahi hai? 🍕🥳',
+                    emoji: '🚀'
+                },
+                {
+                    name: 'Priya',
+                    text: 'May you always stay this cute, happy, and full of energy. Top shelf ke liye main hamesha ready hoon! 😂✨',
+                    emoji: '🌟'
+                }
+            ];
+
+            function renderWishes() {
+                wishesGrid.innerHTML = '';
+                wishes.forEach((wish, index) => {
+                    const theme = cardThemes[index % cardThemes.length];
+                    const card = document.createElement('div');
+                    card.className = `${theme} border-2 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between`;
+
+                    // Safe text insertion (prevents XSS)
+                    const textP = document.createElement('p');
+                    textP.className = 'text-sm sm:text-base leading-relaxed font-medium';
+                    textP.textContent = `"${wish.text}"`;
+
+                    const footerDiv = document.createElement('div');
+                    footerDiv.className = 'mt-4 pt-3 border-t border-black/5 flex items-center justify-between text-xs font-bold opacity-80';
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.textContent = `— ${wish.name}`;
+
+                    const emojiSpan = document.createElement('span');
+                    emojiSpan.className = 'text-lg';
+                    emojiSpan.textContent = wish.emoji;
+
+                    footerDiv.appendChild(nameSpan);
+                    footerDiv.appendChild(emojiSpan);
+                    card.appendChild(textP);
+                    card.appendChild(footerDiv);
+                    wishesGrid.appendChild(card);
+                });
+            }
+
+            renderWishes();
+
+            const wishEmojis = ['🎂', '🎈', '💖', '✨', '🥳', '🎁', '🌟'];
+
+            wishForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = wishNameInput.value.trim();
+                const text = wishTextInput.value.trim();
+                if (!name || !text) return;
+
+                wishes.unshift({
+                    name,
+                    text,
+                    emoji: wishEmojis[Math.floor(Math.random() * wishEmojis.length)]
+                });
+
+                renderWishes();
+                wishForm.reset();
+                launchConfetti(60);
+                showToast(`Thanks ${name}! Your wish is pinned to Sakshi's wall! 📌`, '💌');
+            });
+        });
+    </script>
+</body>
+</html>
